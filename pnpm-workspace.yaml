@@ -6,6 +6,7 @@ catalogMode: prefer
 
 catalog:
   "@types/node": ^26.6.11
+  hono: ^4.13.23
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vite-plus: 1.9.0
