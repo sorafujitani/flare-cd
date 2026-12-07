@@ -1,0 +1,19 @@
+apiVersion: cloudflare/v1
+kind: AccessPolicy
+metadata:
+  name: employees
+spec:
+  decision: allow
+  include:
+    - email_domain:
+        domain: example.com
+---
+apiVersion: cloudflare/v1
+kind: AccessApplication
+metadata:
+  name: admin
+spec:
+  domain: admin.example.com
+  sessionDuration: 24h
+  policies:
+    - policyRef: employees

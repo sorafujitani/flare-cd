@@ -1,0 +1,16 @@
+apiVersion: cloudflare/v1
+kind: Ruleset
+metadata:
+  name: custom-waf
+spec:
+  zone: example.com
+  name: Custom WAF
+  kind: zone
+  phase: http_request_firewall_custom
+  rules:
+    - action: block
+      expression: (ip.src in {192.0.2.0/24})
+      description: Block bad IP range
+    - action: managed_challenge
+      expression: (http.request.uri.path contains "/admin" and not ip.src in {198.51.100.0/24})
+      description: Challenge admin access from outside the office

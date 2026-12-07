@@ -1,0 +1,10 @@
+apiVersion: cloudflare/v1
+kind: ZoneSettings
+metadata:
+  name: example-com
+spec:
+  zone: example.com
+  settings:
+    ssl: strict
+    always_use_https: "on"
+    min_tls_version: "1.2"

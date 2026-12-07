@@ -24,7 +24,8 @@
   "type": "module",
   "scripts": {
     "ready": "vp check && vp run -r test && vp run -r build",
-    "dev": "vp run -r --parallel dev"
+    "dev": "vp run -r --parallel dev",
+    "demo": "vp run @flare-cd/ui#build && vp run @flare-cd/server#demo"
   },
   "devDependencies": {
     "vite-plus": "catalog:"

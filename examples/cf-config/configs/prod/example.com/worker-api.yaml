@@ -1,0 +1,41 @@
+apiVersion: cloudflare/v1
+kind: KVNamespace
+metadata:
+  name: api-cache
+spec:
+  title: example-api-cache
+---
+apiVersion: cloudflare/v1
+kind: D1Database
+metadata:
+  name: api-db
+spec:
+  name: example-api
+---
+apiVersion: cloudflare/v1
+kind: Worker
+metadata:
+  name: api
+spec:
+  name: example-api
+  # Built by CI and committed (or use type: artifact with a sha256).
+  scriptSource:
+    type: gitPath
+    path: ../../../workers/api/dist
+  compatibilityDate: "2026-12-01"
+  bindings:
+    - type: kv_namespace
+      name: CACHE
+      namespaceRef: api-cache
+    - type: d1
+      name: DB
+      databaseRef: api-db
+    - type: plain_text
+      name: ENVIRONMENT
+      text: production
+    - type: secret_text
+      name: API_KEY
+      valueFrom:
+        env: API_KEY
+  routes:
+    - pattern: "api.example.com/*"

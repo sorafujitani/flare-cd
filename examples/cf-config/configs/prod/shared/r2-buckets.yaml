@@ -1,0 +1,16 @@
+apiVersion: cloudflare/v1
+kind: R2Bucket
+metadata:
+  name: example-assets
+spec:
+  locationHint: apac
+---
+apiVersion: cloudflare/v1
+kind: PagesProject
+metadata:
+  name: example-docs
+spec:
+  productionBranch: main
+  buildConfig:
+    buildCommand: pnpm build
+    destinationDir: dist
