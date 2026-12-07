@@ -1,0 +1,43 @@
+{
+  "name": "@flare-cd/controller",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Application controller: continuous reconciliation, automated sync, self-heal and prune",
+  "keywords": [
+    "cloudflare",
+    "controller",
+    "gitops",
+    "reconciliation",
+    "self-heal"
+  ],
+  "homepage": "https://github.com/sorafujitani/flare-cd/tree/main/packages/controller",
+  "bugs": {
+    "url": "https://github.com/sorafujitani/flare-cd/issues"
+  },
+  "license": "MIT",
+  "author": "fujitani sora <fujitanisora0414@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorafujitani/flare-cd.git",
+    "directory": "packages/controller"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "vp test"
+  },
+  "dependencies": {
+    "@flare-cd/cloudflare": "workspace:*",
+    "@flare-cd/core": "workspace:*",
+    "@flare-cd/source": "workspace:*",
+    "@flare-cd/store": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
