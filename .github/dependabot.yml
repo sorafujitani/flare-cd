@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      # Toolchain packages are released together and must stay in lockstep.
+      vite-plus:
+        patterns:
+          - "vite-plus"
+          - "@voidzero-dev/*"
+      types:
+        patterns:
+          - "@types/*"
+          - "@cloudflare/workers-types"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"

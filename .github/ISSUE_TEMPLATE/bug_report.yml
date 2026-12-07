@@ -1,0 +1,52 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **do not** include API tokens, webhook secrets or other credentials.
+        Security vulnerabilities must be reported privately: see SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal Application and resource manifests, commands or API calls.
+      render: yaml
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Node.js server
+        - Container image
+        - Cloudflare Workers
+        - CLI only
+        - Demo mode
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: flare-cd version or commit
+      placeholder: "0.1.0 or a commit SHA"
+    validations:
+      required: true
+  - type: input
+    id: kinds
+    attributes:
+      label: Affected resource kinds
+      placeholder: "DNSRecord, Worker, ..."
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and status
+      description: Relevant controller logs, `cfops app get <name> -o json` or `cfops app diff <name>` output (redact secrets).
+      render: text
