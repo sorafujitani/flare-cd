@@ -1,0 +1,38 @@
+{
+  "name": "@flare-cd/client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed HTTP client for the flare-cd API (used by the CLI and the UI)",
+  "keywords": [
+    "api-client",
+    "cloudflare",
+    "gitops"
+  ],
+  "homepage": "https://github.com/sorafujitani/flare-cd/tree/main/packages/client",
+  "bugs": {
+    "url": "https://github.com/sorafujitani/flare-cd/issues"
+  },
+  "license": "MIT",
+  "author": "fujitani sora <fujitanisora0414@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorafujitani/flare-cd.git",
+    "directory": "packages/client"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "vp test"
+  },
+  "dependencies": {
+    "@flare-cd/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
