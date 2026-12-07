@@ -1,0 +1,30 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalogMode: prefer
+
+catalog:
+  "@types/node": ^26.6.11
+  typescript: ^7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+  yaml: ^2.9.1
+  zod: ^4.6.7
+overrides:
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"
+
+# Resolve the formatter/linter bundled with vite-plus from this workspace, never
+# from a node_modules directory above the repository.
+publicHoistPattern:
+  - oxfmt
+  - oxlint
+  - "@oxlint/*"
+  - "oxlint-*"
+  - tsrs
+  - "@tsrs/*"
