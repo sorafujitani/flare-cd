@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.wrangler
+**/.dev.vars
+**/*.log
+**/coverage
+data
+.git
+.github
+# Example Worker bundle referenced by examples/cf-config manifests.
+!examples/cf-config/workers/api/dist
