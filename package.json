@@ -1,0 +1,42 @@
+{
+  "name": "flare-cd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Argo CD style GitOps controller for Cloudflare",
+  "keywords": [
+    "argo-cd",
+    "cloudflare",
+    "continuous-delivery",
+    "gitops",
+    "infrastructure-as-code",
+    "reconciliation"
+  ],
+  "homepage": "https://github.com/sorafujitani/flare-cd#readme",
+  "bugs": {
+    "url": "https://github.com/sorafujitani/flare-cd/issues"
+  },
+  "license": "MIT",
+  "author": "fujitani sora <fujitanisora0414@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorafujitani/flare-cd.git"
+  },
+  "type": "module",
+  "scripts": {
+    "ready": "vp check && vp run -r test && vp run -r build",
+    "dev": "vp run -r --parallel dev"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  }
+}
