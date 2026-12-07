@@ -1,0 +1,47 @@
+{
+  "name": "@flare-cd/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone flare-cd controller + API + UI for Node.js (VM, container, Kubernetes)",
+  "keywords": [
+    "cloudflare",
+    "gitops",
+    "server"
+  ],
+  "homepage": "https://github.com/sorafujitani/flare-cd/tree/main/apps/server",
+  "bugs": {
+    "url": "https://github.com/sorafujitani/flare-cd/issues"
+  },
+  "license": "MIT",
+  "author": "fujitani sora <fujitanisora0414@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorafujitani/flare-cd.git",
+    "directory": "apps/server"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "demo": "FLARECD_DEMO=1 node src/main.ts",
+    "build": "vp pack",
+    "test": "vp test --passWithNoTests"
+  },
+  "dependencies": {
+    "@flare-cd/api": "workspace:*",
+    "@flare-cd/cloudflare": "workspace:*",
+    "@flare-cd/controller": "workspace:*",
+    "@flare-cd/core": "workspace:*",
+    "@flare-cd/source": "workspace:*",
+    "@flare-cd/store": "workspace:*",
+    "@hono/node-server": "catalog:",
+    "hono": "catalog:",
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "@flare-cd/ui": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

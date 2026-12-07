@@ -1,0 +1,43 @@
+apiVersion: cloudflare/v1
+kind: DNSRecord
+metadata:
+  name: www
+spec:
+  zone: example.com
+  type: CNAME
+  content: example.com
+  proxied: true
+---
+apiVersion: cloudflare/v1
+kind: DNSRecord
+metadata:
+  name: apex
+spec:
+  zone: example.com
+  type: A
+  name: "@"
+  content: 192.0.2.10
+  proxied: true
+---
+apiVersion: cloudflare/v1
+kind: DNSRecord
+metadata:
+  name: api
+spec:
+  zone: example.com
+  type: AAAA
+  content: "100::"
+  proxied: true
+  comment: Placeholder origin; traffic is served by the api Worker route
+---
+apiVersion: cloudflare/v1
+kind: DNSRecord
+metadata:
+  name: spf
+  # Keep the record in Cloudflare even if this manifest is deleted.
+  deletionPolicy: Orphan
+spec:
+  zone: example.com
+  type: TXT
+  name: "@"
+  content: "v=spf1 include:_spf.example.net -all"

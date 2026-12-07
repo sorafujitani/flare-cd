@@ -1,0 +1,10 @@
+apiVersion: cloudflare/v1
+kind: DNSRecord
+metadata:
+  name: www-stg
+spec:
+  zone: example.com
+  type: CNAME
+  name: www.stg
+  content: example.com
+  proxied: true

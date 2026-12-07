@@ -1,0 +1,18 @@
+apiVersion: gitops.cloudflare/v1
+kind: Application
+metadata:
+  name: example-prod
+spec:
+  source:
+    repoURL: https://github.com/your-org/cf-config
+    path: configs/prod/example.com
+    targetRevision: main
+  destination:
+    accountId: "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4"
+    zones: [example.com]
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - RespectOwnership=true
