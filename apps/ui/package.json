@@ -1,0 +1,43 @@
+{
+  "name": "@flare-cd/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Argo CD style web UI for flare-cd",
+  "keywords": [
+    "cloudflare",
+    "dashboard",
+    "gitops",
+    "react"
+  ],
+  "homepage": "https://github.com/sorafujitani/flare-cd/tree/main/apps/ui",
+  "bugs": {
+    "url": "https://github.com/sorafujitani/flare-cd/issues"
+  },
+  "license": "MIT",
+  "author": "fujitani sora <fujitanisora0414@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorafujitani/flare-cd.git",
+    "directory": "apps/ui"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview"
+  },
+  "dependencies": {
+    "@flare-cd/client": "workspace:*",
+    "@flare-cd/core": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

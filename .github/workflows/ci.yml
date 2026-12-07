@@ -38,3 +38,5 @@ jobs:
         run: pnpm exec vp check
       - name: Test
         run: pnpm exec vp run -r test
+      - name: Build
+        run: pnpm exec vp run -r build
