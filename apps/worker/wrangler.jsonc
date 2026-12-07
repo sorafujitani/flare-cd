@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flare-cd",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Build the UI first: `vp run @flare-cd/ui#build`.
+    "directory": "../ui/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/healthz", "/metrics"],
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CONTROL_PLANE", "class_name": "ControlPlane" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ControlPlane"] }],
+  // Re-arms the Durable Object alarm loop if it was ever lost.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "FLARECD_RECONCILE_INTERVAL": "3m",
+    "FLARECD_LOG_LEVEL": "info",
+  },
+  "observability": { "enabled": true },
+  // Secrets (wrangler secret put): CLOUDFLARE_API_TOKEN, GITHUB_TOKEN, FLARECD_TOKENS,
+  // FLARECD_GITHUB_WEBHOOK_SECRET and any env referenced by Worker secret bindings.
+}

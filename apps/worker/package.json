@@ -1,0 +1,43 @@
+{
+  "name": "@flare-cd/worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "flare-cd controller running on Cloudflare Workers + Durable Objects",
+  "keywords": [
+    "cloudflare-workers",
+    "durable-objects",
+    "gitops"
+  ],
+  "homepage": "https://github.com/sorafujitani/flare-cd/tree/main/apps/worker",
+  "bugs": {
+    "url": "https://github.com/sorafujitani/flare-cd/issues"
+  },
+  "license": "MIT",
+  "author": "fujitani sora <fujitanisora0414@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorafujitani/flare-cd.git",
+    "directory": "apps/worker"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "@flare-cd/api": "workspace:*",
+    "@flare-cd/cloudflare": "workspace:*",
+    "@flare-cd/controller": "workspace:*",
+    "@flare-cd/core": "workspace:*",
+    "@flare-cd/source": "workspace:*",
+    "@flare-cd/store": "workspace:*",
+    "hono": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "catalog:",
+    "@flare-cd/ui": "workspace:*",
+    "typescript": "catalog:",
+    "wrangler": "catalog:"
+  }
+}
